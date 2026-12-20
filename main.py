@@ -15,16 +15,39 @@ headers = {
 }
 
 
-def get_users():
-    random_number = random.randint(0, 500000)
+def api_request(url):
+    try:
+        return requests.get(url, headers=headers, timeout=10)
+    except requests.exceptions.Timeout:
+        print("Request timed out!")
+        return None
+    except requests.exceptions.ConnectionError:
+        print("Connection failed!")
+        return None
 
-    response = requests.get(
-        f"https://api.github.com/users?since={random_number}&per_page=100", headers=headers,
-        timeout=10
+
+def is_rate_limited(response):
+    remaining = response.headers.get("X-RateLimit-Remaining")
+    return response.status_code == 429 or (
+        response.status_code == 403 and (
+            remaining == "0" or
+            response.headers.get("Retry-After") is not None or
+            "secondary rate limit" in response.text.lower()
+        )
     )
 
+
+def get_users():
+    random_number = random.randint(0, 500000)
+    response = api_request(
+        f"https://api.github.com/users?since={random_number}&per_page=100"
+    )
+    if response is None:
+        raise RuntimeError("Could not fetch users!")
+    if is_rate_limited(response):
+        raise RuntimeError("Rate Limit Reached!")
     response.raise_for_status()
-    return response.json()
+    return response.json(), response.headers.get("X-RateLimit-Remaining") == "0"
 
 
 def load_users():
@@ -37,12 +60,10 @@ def load_users():
 
 
 def extract_usernames(users):
-
     usernames = {}
     for i in range(len(users)):
         if users[i]["type"] == "User":
             usernames[str(users[i]["id"])] = users[i]["login"]
-
             print(users[i]["login"])
     return usernames
 
@@ -50,18 +71,21 @@ def extract_usernames(users):
 def extract_repos():
     with open("users.json", "r") as file:
         all_repos = load_repos()
-
         users_load = json.load(file)
         for user_id, username in list(users_load.items())[:11]:
             user_repos = []
-            if (user_id in all_repos):
+            if user_id in all_repos:
                 continue
             print(user_id, username)
             page = 1
-            while (True):
-                response_repos = requests.get(
-                    f"https://api.github.com/users/{username}/repos?per_page=100&page={page}", headers=headers,
-                    timeout=10)
+            while True:
+                response_repos = api_request(
+                    f"https://api.github.com/users/{username}/repos?per_page=100&page={page}"
+                )
+                if response_repos is None:
+                    raise RuntimeError("Could not fetch repositories!")
+                if is_rate_limited(response_repos):
+                    raise RuntimeError("Rate Limit Reached!")
                 response_repos.raise_for_status()
                 repos = response_repos.json()
                 print(f"\nRepos: {len(repos)}\nPage: {page}")
@@ -71,41 +95,73 @@ def extract_repos():
                         "language": repo["language"],
                         "languages_url": repo["languages_url"]
                     })
-
-                if (len(repos) < 100):
+                exhausted = response_repos.headers.get(
+                    "X-RateLimit-Remaining") == "0"
+                if len(repos) < 100:
                     break
+                if exhausted:
+                    raise RuntimeError("Rate Limit Reached!")
                 page += 1
             all_repos[user_id] = {
                 "username": username,
                 "repositories": user_repos
             }
             save_repos(all_repos)
+            if exhausted:
+                raise RuntimeError("Rate Limit Reached!")
         return all_repos
 
 
 def extract_languages():
     repos_load = load_repos()
     total_languages = {}
+    language_percentages = {}
+    rate_limit_reached = False
+    skipped = 0
     for i in list(repos_load)[:3]:
         for j in repos_load[i]["repositories"][:5]:
-
-            response = requests.get(
-                j["languages_url"],
-                headers=headers,
-                timeout=10
-            )
-
+            response = api_request(j["languages_url"])
+            if response is None:
+                skipped += 1
+                continue
+            remaining = response.headers.get("X-RateLimit-Remaining")
+            limit = response.headers.get("X-RateLimit-Limit")
+            used = response.headers.get("X-RateLimit-Used")
+            print(f"Repository: {j['name']}")
+            print(f"Status: {response.status_code}")
+            print(f"Remaining: {remaining}")
+            print(f"Limit: {limit}")
+            print(f"Used: {used}")
+            if is_rate_limited(response):
+                print("Rate Limit Reached!")
+                rate_limit_reached = True
+                break
             response.raise_for_status()
             languages = response.json()
-            print(j["name"])
             print(languages)
             for language, size in languages.items():
                 previous_size = total_languages.get(language, 0)
-                new_size = previous_size + size
-                total_languages[language] = new_size
-
-    print(languages)
-    print(total_languages)
+                total_languages[language] = previous_size + size
+            if remaining is not None and int(remaining) == 0:
+                print("Rate Limit Reached!")
+                rate_limit_reached = True
+                break
+        if rate_limit_reached:
+            break
+    total_bytes = sum(total_languages.values())
+    if rate_limit_reached or skipped:
+        print("Warning: Language statistics may be incomplete.")
+    if skipped:
+        print(f"Skipped repositories: {skipped}")
+    if total_bytes > 0:
+        for language, size in total_languages.items():
+            language_percentages[language] = (size / total_bytes) * 100
+        print(language_percentages)
+        sorted_language_percentage = sorted(
+            language_percentages.items(), key=lambda item: item[1], reverse=True
+        )
+        print(sorted_language_percentage)
+    print(f"Total bytes: {total_bytes}")
 
 
 def load_repos():
@@ -130,22 +186,20 @@ def save_users(usernames):
 
 def main():
     old_users = load_users()
-
-    users = get_users()
+    users, exhausted = get_users()
     new_users = extract_usernames(users)
-
     old_users.update(new_users)
     save_users(old_users)
-    repos = extract_repos()
+    if exhausted:
+        raise RuntimeError("Rate Limit Reached!")
+    extract_repos()
     extract_languages()
-
-    # print(old_users)
     print(f"Total users: {len(old_users)}")
 
 
-try:
-    main()
-
-except Exception as e:
-    print(f"Error message: {e}")
-    print(f"Error type: {type(e).__name__}")
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print(f"Error message: {e}")
+        print(f"Error type: {type(e).__name__}")
