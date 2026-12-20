@@ -1,8 +1,10 @@
-import requests
 import json
-import random
 import os
+import random
+import csv
+import requests
 from dotenv import load_dotenv
+import matplotlib.pyplot as plt
 
 load_dotenv()
 token = os.getenv("GITHUB_TOKEN")
@@ -72,7 +74,7 @@ def extract_repos():
     with open("users.json", "r") as file:
         all_repos = load_repos()
         users_load = json.load(file)
-        for user_id, username in list(users_load.items())[:11]:
+        for user_id, username in list(users_load.items())[:100]:
             user_repos = []
             if user_id in all_repos:
                 continue
@@ -118,8 +120,8 @@ def extract_languages():
     language_percentages = {}
     rate_limit_reached = False
     skipped = 0
-    for i in list(repos_load)[:3]:
-        for j in repos_load[i]["repositories"][:5]:
+    for i in list(repos_load)[:100]:
+        for j in repos_load[i]["repositories"][:20]:
             response = api_request(j["languages_url"])
             if response is None:
                 skipped += 1
@@ -162,6 +164,15 @@ def extract_languages():
         )
         print(sorted_language_percentage)
     print(f"Total bytes: {total_bytes}")
+    statistics = {}
+    statistics["total_bytes"] = total_bytes
+    statistics["languages"] = {}
+    for language, size in total_languages.items():
+        statistics["languages"][language] = {
+            "bytes": size,
+            "percentage": language_percentages.get(language, 0.0)
+        }
+    return statistics
 
 
 def load_repos():
@@ -184,6 +195,115 @@ def save_users(usernames):
         json.dump(usernames, file, indent=4)
 
 
+def save_statistics(statistics):
+    with open("statistics.json", "w") as file:
+        json.dump(statistics, file, indent=4)
+
+
+def save_csv(statistics):
+    with open("statistics.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["Language", "Bytes", "Percentage"])
+        for language, data in statistics["languages"].items():
+            writer.writerow([language, data["bytes"], data["percentage"]])
+
+# bar chart
+
+
+def create_bar_chart(statistics):
+    languages = []
+    percentages = []
+    sorted_languages = sorted(
+        statistics["languages"].items(),
+        key=lambda item: item[1]["percentage"],
+        reverse=True
+    )
+    top_languages = sorted_languages[:15]
+    for language, percentage in top_languages:
+        languages.append(language)
+        percentages.append(percentage["percentage"])
+
+    plt.figure(figsize=(10, 8))
+    plt.bar(languages, percentages)
+    plt.title("GitHub Language Analyzer")
+    plt.xlabel("Languages")
+    plt.ylabel("Percentages")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig("languages_bar.png")
+    plt.show()
+    plt.close()
+
+    other_percentage = sum(
+        data["percentage"]
+        for language, data in sorted_languages[15:]
+    )
+
+    if other_percentage > 0:
+        languages.append("Other")
+        percentages.append(other_percentage)
+
+    if not percentages or sum(percentages) <= 0:
+        return
+
+# pie chart
+
+
+def create_pie_chart(statistics):
+    languages = []
+    percentages = []
+
+    sorted_languages = sorted(
+        statistics["languages"].items(),
+        key=lambda item: item[1]["percentage"],
+        reverse=True
+    )
+
+    for language, data in sorted_languages[:10]:
+        languages.append(language)
+        percentages.append(data["percentage"])
+
+    other_percentage = sum(
+        data["percentage"]
+        for language, data in sorted_languages[10:]
+    )
+
+    if other_percentage > 0:
+        languages.append("Other")
+        percentages.append(other_percentage)
+
+    if not percentages or sum(percentages) <= 0:
+        return
+
+    plt.figure(figsize=(12, 8))
+
+    wedges, _, _ = plt.pie(
+        percentages,
+        autopct=lambda p: f"{p:.1f}%" if p >= 3 else "",
+        startangle=90,
+        pctdistance=0.75,
+        counterclock=False
+    )
+
+    plt.legend(
+        wedges,
+        [
+            f"{language}: {percentage:.2f}%"
+            for language, percentage in zip(languages, percentages)
+        ],
+        title="Languages",
+        loc="center left",
+        bbox_to_anchor=(1, 0.5)
+    )
+
+    plt.title("GitHub Language Distribution")
+    plt.axis("equal")
+    plt.tight_layout()
+    plt.savefig("languages_pie.png", dpi=300, bbox_inches="tight")
+    plt.show()
+    plt.close()
+
+
 def main():
     old_users = load_users()
     users, exhausted = get_users()
@@ -193,7 +313,12 @@ def main():
     if exhausted:
         raise RuntimeError("Rate Limit Reached!")
     extract_repos()
-    extract_languages()
+    statistics = extract_languages()
+    save_statistics(statistics)
+    save_csv(statistics)
+    create_bar_chart(statistics)
+    create_pie_chart(statistics)
+    print(statistics)
     print(f"Total users: {len(old_users)}")
 
 
