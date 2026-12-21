@@ -1,5 +1,6 @@
 import json
 import os
+import argparse
 import random
 import csv
 import requests
@@ -15,6 +16,19 @@ headers = {
     "Authorization": f"Bearer {token}",
     "Accept": "application/vnd.github+json"
 }
+
+
+def arg_parse():
+    parser = argparse.ArgumentParser(
+        description="Analyze programming language usage across GitHub repositories.")
+    parser.add_argument(
+        "--users", help="Maximum number of GitHub users to analyze (default: 100)", type=int, default=100)
+    parser.add_argument(
+        "--repos", help="Maximum number of repositories to analyze per user (default: 20)", type=int, default=20)
+    args = parser.parse_args()
+    if (args.users <= 0 or args.repos <= 0):
+        parser.error("--users and --repos must be positive integers.")
+    return args
 
 
 def api_request(url):
@@ -70,11 +84,11 @@ def extract_usernames(users):
     return usernames
 
 
-def extract_repos():
+def extract_repos(users_limit):
     with open("users.json", "r") as file:
         all_repos = load_repos()
         users_load = json.load(file)
-        for user_id, username in list(users_load.items())[:100]:
+        for user_id, username in list(users_load.items())[:users_limit]:
             user_repos = []
             if user_id in all_repos:
                 continue
@@ -114,14 +128,14 @@ def extract_repos():
         return all_repos
 
 
-def extract_languages():
+def extract_languages(users_limit, repos_limit):
     repos_load = load_repos()
     total_languages = {}
     language_percentages = {}
     rate_limit_reached = False
     skipped = 0
-    for i in list(repos_load)[:100]:
-        for j in repos_load[i]["repositories"][:20]:
+    for i in list(repos_load)[:users_limit]:
+        for j in repos_load[i]["repositories"][:repos_limit]:
             response = api_request(j["languages_url"])
             if response is None:
                 skipped += 1
@@ -234,17 +248,6 @@ def create_bar_chart(statistics):
     plt.show()
     plt.close()
 
-    other_percentage = sum(
-        data["percentage"]
-        for language, data in sorted_languages[15:]
-    )
-
-    if other_percentage > 0:
-        languages.append("Other")
-        percentages.append(other_percentage)
-
-    if not percentages or sum(percentages) <= 0:
-        return
 
 # pie chart
 
@@ -305,6 +308,7 @@ def create_pie_chart(statistics):
 
 
 def main():
+    args = arg_parse()
     old_users = load_users()
     users, exhausted = get_users()
     new_users = extract_usernames(users)
@@ -312,8 +316,8 @@ def main():
     save_users(old_users)
     if exhausted:
         raise RuntimeError("Rate Limit Reached!")
-    extract_repos()
-    statistics = extract_languages()
+    extract_repos(args.users)
+    statistics = extract_languages(args.users, args.repos)
     save_statistics(statistics)
     save_csv(statistics)
     create_bar_chart(statistics)
