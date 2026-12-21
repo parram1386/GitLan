@@ -1,0 +1,37 @@
+{
+    "total_bytes": 16787527,
+    "languages": {
+        "Rust": {
+            "bytes": 15706,
+            "percentage": 0.09355755615463791
+        },
+        "Shell": {
+            "bytes": 3261,
+            "percentage": 0.019425136293153837
+        },
+        "Python": {
+            "bytes": 3056,
+            "percentage": 0.01820399157064647
+        },
+        "JavaScript": {
+            "bytes": 17114,
+            "percentage": 0.10194473551703
+        },
+        "HTML": {
+            "bytes": 5080,
+            "percentage": 0.030260561904085097
+        },
+        "CSS": {
+            "bytes": 398,
+            "percentage": 0.002370807802721628
+        },
+        "Java": {
+            "bytes": 16578423,
+            "percentage": 98.75440855582839
+        },
+        "Kotlin": {
+            "bytes": 164489,
+            "percentage": 0.9798286549293412
+        }
+    }
+}

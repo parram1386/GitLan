@@ -4,3 +4,7 @@ __pycache__/
 .env
 *.pyc
 users.json
+users-old.json
+test_token.py
+repositories.json
+repositories.tmp

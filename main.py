@@ -130,11 +130,14 @@ def extract_repos(users_limit):
 
 def extract_languages(users_limit, repos_limit):
     repos_load = load_repos()
+    users_load = load_users()
     total_languages = {}
     language_percentages = {}
     rate_limit_reached = False
     skipped = 0
-    for i in list(repos_load)[:users_limit]:
+    for i in list(users_load)[:users_limit]:
+        if i not in repos_load:
+            continue
         for j in repos_load[i]["repositories"][:repos_limit]:
             response = api_request(j["languages_url"])
             if response is None:
