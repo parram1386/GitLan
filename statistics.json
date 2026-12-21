@@ -1,37 +1,485 @@
 {
-    "total_bytes": 16787527,
+    "total_bytes": 1529514877,
     "languages": {
         "Rust": {
-            "bytes": 15706,
-            "percentage": 0.09355755615463791
+            "bytes": 626789,
+            "percentage": 0.04097959486535939
         },
         "Shell": {
-            "bytes": 3261,
-            "percentage": 0.019425136293153837
+            "bytes": 2249663,
+            "percentage": 0.14708343369712776
         },
         "Python": {
-            "bytes": 3056,
-            "percentage": 0.01820399157064647
+            "bytes": 114928534,
+            "percentage": 7.514051398141451
         },
         "JavaScript": {
-            "bytes": 17114,
-            "percentage": 0.10194473551703
-        },
-        "HTML": {
-            "bytes": 5080,
-            "percentage": 0.030260561904085097
+            "bytes": 259404415,
+            "percentage": 16.95991447358769
         },
         "CSS": {
-            "bytes": 398,
-            "percentage": 0.002370807802721628
+            "bytes": 7547792,
+            "percentage": 0.49347620696598166
+        },
+        "HTML": {
+            "bytes": 11381748,
+            "percentage": 0.7441410457101425
+        },
+        "PLpgSQL": {
+            "bytes": 124180,
+            "percentage": 0.00811891416470348
+        },
+        "Makefile": {
+            "bytes": 1245987,
+            "percentage": 0.08146288857574806
+        },
+        "Go": {
+            "bytes": 5634457,
+            "percentage": 0.3683819676897461
+        },
+        "Ruby": {
+            "bytes": 33514840,
+            "percentage": 2.1912071928150327
+        },
+        "TypeScript": {
+            "bytes": 117950373,
+            "percentage": 7.711619858928643
+        },
+        "Dockerfile": {
+            "bytes": 45931,
+            "percentage": 0.00300297830970362
         },
         "Java": {
-            "bytes": 16578423,
-            "percentage": 98.75440855582839
+            "bytes": 196676958,
+            "percentage": 12.858780320317212
         },
         "Kotlin": {
-            "bytes": 164489,
-            "percentage": 0.9798286549293412
+            "bytes": 1831795,
+            "percentage": 0.11976313715842335
+        },
+        "C#": {
+            "bytes": 77361975,
+            "percentage": 5.057941976461076
+        },
+        "Groovy": {
+            "bytes": 103765,
+            "percentage": 0.0067841772290260635
+        },
+        "C++": {
+            "bytes": 70809854,
+            "percentage": 4.629562946055608
+        },
+        "C": {
+            "bytes": 450499186,
+            "percentage": 29.45373024966007
+        },
+        "RenderScript": {
+            "bytes": 2125,
+            "percentage": 0.00013893294089221207
+        },
+        "sed": {
+            "bytes": 1709,
+            "percentage": 0.00011173477458107784
+        },
+        "GLSL": {
+            "bytes": 632,
+            "percentage": 4.132029112653083e-05
+        },
+        "Vim Script": {
+            "bytes": 745179,
+            "percentage": 0.048719957628761267
+        },
+        "GDB": {
+            "bytes": 4632,
+            "percentage": 0.00030284112104128294
+        },
+        "M4": {
+            "bytes": 309401,
+            "percentage": 0.020228701574113554
+        },
+        "Assembly": {
+            "bytes": 1464238,
+            "percentage": 0.09573218423817921
+        },
+        "Perl": {
+            "bytes": 554200,
+            "percentage": 0.0362337109846889
+        },
+        "Batchfile": {
+            "bytes": 153925,
+            "percentage": 0.010063648436157055
+        },
+        "TeX": {
+            "bytes": 608733,
+            "percentage": 0.0397990898391242
+        },
+        "CMake": {
+            "bytes": 642801,
+            "percentage": 0.042026462747508146
+        },
+        "MATLAB": {
+            "bytes": 210773,
+            "percentage": 0.013780382470905513
+        },
+        "Objective-C": {
+            "bytes": 8202477,
+            "percentage": 0.5362796480991665
+        },
+        "Verilog": {
+            "bytes": 6394,
+            "percentage": 0.00041804104661873125
+        },
+        "EmberScript": {
+            "bytes": 793,
+            "percentage": 5.184650453059961e-05
+        },
+        "CoffeeScript": {
+            "bytes": 164680,
+            "percentage": 0.010766812567590343
+        },
+        "Swift": {
+            "bytes": 585966,
+            "percentage": 0.03831057865545691
+        },
+        "XML": {
+            "bytes": 540464,
+            "percentage": 0.03533564845476165
+        },
+        "Mathematica": {
+            "bytes": 177,
+            "percentage": 1.1572296723727781e-05
+        },
+        "Yacc": {
+            "bytes": 50595,
+            "percentage": 0.003307911597384221
+        },
+        "Just": {
+            "bytes": 5592,
+            "percentage": 0.00036560612022082346
+        },
+        "PHP": {
+            "bytes": 54060148,
+            "percentage": 3.5344636925685817
+        },
+        "Lua": {
+            "bytes": 349699,
+            "percentage": 0.022863393175089727
+        },
+        "Luau": {
+            "bytes": 46722,
+            "percentage": 0.0030546940538192617
+        },
+        "Nix": {
+            "bytes": 593928,
+            "percentage": 0.03883113586740222
+        },
+        "API Blueprint": {
+            "bytes": 753,
+            "percentage": 4.9231296231452085e-05
+        },
+        "Gherkin": {
+            "bytes": 212978,
+            "percentage": 0.013924545828396018
+        },
+        "SCSS": {
+            "bytes": 1789129,
+            "percentage": 0.11697362522613763
+        },
+        "Racket": {
+            "bytes": 25427,
+            "percentage": 0.0016624225355606004
+        },
+        "D": {
+            "bytes": 133614,
+            "percentage": 0.008735711042057422
+        },
+        "Arduino": {
+            "bytes": 22884,
+            "percentage": 0.0014961606679422968
+        },
+        "ActionScript": {
+            "bytes": 15708,
+            "percentage": 0.0010269922990752316
+        },
+        "MDX": {
+            "bytes": 118414,
+            "percentage": 0.007741931888381364
+        },
+        "Blade": {
+            "bytes": 18222,
+            "percentage": 0.0011913581406766533
+        },
+        "Emacs Lisp": {
+            "bytes": 20544,
+            "percentage": 0.001343170982442167
+        },
+        "Smarty": {
+            "bytes": 16720,
+            "percentage": 0.0010931570690436638
+        },
+        "Jinja": {
+            "bytes": 3079,
+            "percentage": 0.00020130565882688046
+        },
+        "Scala": {
+            "bytes": 10408956,
+            "percentage": 0.6805397029165345
+        },
+        "NSIS": {
+            "bytes": 9215,
+            "percentage": 0.0006024786119161102
+        },
+        "Augeas": {
+            "bytes": 7528,
+            "percentage": 0.0004921822018995634
+        },
+        "PowerShell": {
+            "bytes": 34847,
+            "percentage": 0.0022783040900098417
+        },
+        "DIGITAL Command Language": {
+            "bytes": 557,
+            "percentage": 3.6416775565629234e-05
+        },
+        "Standard ML": {
+            "bytes": 256,
+            "percentage": 1.6737333114544137e-05
+        },
+        "ASP": {
+            "bytes": 8074,
+            "percentage": 0.0005278797951829272
+        },
+        "Dart": {
+            "bytes": 5025716,
+            "percentage": 0.3285823548089621
+        },
+        "HCL": {
+            "bytes": 48003,
+            "percentage": 0.0031384460995994615
+        },
+        "Objective-C++": {
+            "bytes": 7240,
+            "percentage": 0.00047335270214570135
+        },
+        "Groff": {
+            "bytes": 58448,
+            "percentage": 0.003821342366714358
+        },
+        "Protocol Buffer": {
+            "bytes": 2308,
+            "percentage": 0.00015089751886081197
+        },
+        "QMake": {
+            "bytes": 2020,
+            "percentage": 0.00013206801910694982
+        },
+        "R": {
+            "bytes": 28960,
+            "percentage": 0.0018934108085828054
+        },
+        "F#": {
+            "bytes": 2607,
+            "percentage": 0.0001704462008969397
+        },
+        "Visual Basic .NET": {
+            "bytes": 1798,
+            "percentage": 0.00011755361304668106
+        },
+        "XSLT": {
+            "bytes": 26764,
+            "percentage": 0.0017498358729596064
+        },
+        "AppleScript": {
+            "bytes": 1214,
+            "percentage": 7.937157187912726e-05
+        },
+        "Tape": {
+            "bytes": 52118,
+            "percentage": 0.0034074856533742627
+        },
+        "Open Policy Agent": {
+            "bytes": 833,
+            "percentage": 5.446171282974713e-05
+        },
+        "M": {
+            "bytes": 73122,
+            "percentage": 0.004780731531256625
+        },
+        "Mustache": {
+            "bytes": 21276,
+            "percentage": 0.0013910292943165666
+        },
+        "PEG.js": {
+            "bytes": 8241,
+            "percentage": 0.0005387982898318681
+        },
+        "Starlark": {
+            "bytes": 2066,
+            "percentage": 0.00013507550865096945
+        },
+        "Astro": {
+            "bytes": 130343,
+            "percentage": 0.008521852383394634
+        },
+        "Haskell": {
+            "bytes": 37972,
+            "percentage": 0.002482617238380742
+        },
+        "OpenSCAD": {
+            "bytes": 141457,
+            "percentage": 0.009248488009312772
+        },
+        "Mako": {
+            "bytes": 706,
+            "percentage": 4.615842647995375e-05
+        },
+        "Thrift": {
+            "bytes": 4943,
+            "percentage": 0.0003231743655671549
+        },
+        "Jupyter Notebook": {
+            "bytes": 78918748,
+            "percentage": 5.159724118198296
+        },
+        "Hack": {
+            "bytes": 28793,
+            "percentage": 0.0018824923139338643
+        },
+        "Twig": {
+            "bytes": 9395,
+            "percentage": 0.000614247049262274
+        },
+        "Puppet": {
+            "bytes": 6749,
+            "percentage": 0.00044125102027366554
+        },
+        "OpenEdge ABL": {
+            "bytes": 842850,
+            "percentage": 0.05510570787341221
+        },
+        "GAP": {
+            "bytes": 1238464,
+            "percentage": 0.08097103327488589
+        },
+        "Xtend": {
+            "bytes": 391488,
+            "percentage": 0.02559556666541662
+        },
+        "Processing": {
+            "bytes": 48989,
+            "percentage": 0.003202910984173448
+        },
+        "Logos": {
+            "bytes": 1757014,
+            "percentage": 0.11487393986295957
+        },
+        "Less": {
+            "bytes": 16400,
+            "percentage": 0.0010722354026504836
+        },
+        "Svelte": {
+            "bytes": 10365,
+            "percentage": 0.0006776658505166014
+        },
+        "Vue": {
+            "bytes": 1410058,
+            "percentage": 0.09218988459698389
+        },
+        "Haml": {
+            "bytes": 296315,
+            "percentage": 0.019373136179047443
+        },
+        "Procfile": {
+            "bytes": 904,
+            "percentage": 5.9103707560733975e-05
+        },
+        "Visual Basic": {
+            "bytes": 1230,
+            "percentage": 8.041765519878628e-05
+        },
+        "Clojure": {
+            "bytes": 21745,
+            "percentage": 0.0014216926116240713
+        },
+        "Lex": {
+            "bytes": 18790,
+            "percentage": 0.001228494098524548
+        },
+        "Roff": {
+            "bytes": 39358,
+            "percentage": 0.0025732342059462034
+        },
+        "Common Lisp": {
+            "bytes": 24579,
+            "percentage": 0.001606980119618673
+        },
+        "PLSQL": {
+            "bytes": 22886,
+            "percentage": 0.0014962914283572543
+        },
+        "Rich Text Format": {
+            "bytes": 6118,
+            "percentage": 0.0003999961093546134
+        },
+        "DTrace": {
+            "bytes": 2196,
+            "percentage": 0.00014357493562319892
+        },
+        "VBScript": {
+            "bytes": 70,
+            "percentage": 4.576614523508162e-06
+        },
+        "Linker Script": {
+            "bytes": 227042,
+            "percentage": 0.01484405306637629
+        },
+        "P4": {
+            "bytes": 420,
+            "percentage": 2.7459687141048972e-05
+        },
+        "Fortran": {
+            "bytes": 1081275,
+            "percentage": 0.0706939838415184
+        },
+        "Tcl": {
+            "bytes": 2180,
+            "percentage": 0.00014252885230353992
+        },
+        "VHDL": {
+            "bytes": 1714,
+            "percentage": 0.00011206167561847128
+        },
+        "Graphviz (DOT)": {
+            "bytes": 608,
+            "percentage": 3.975116614704232e-05
+        },
+        "Prolog": {
+            "bytes": 75,
+            "percentage": 4.9035155609016025e-06
+        },
+        "IDL": {
+            "bytes": 75,
+            "percentage": 4.9035155609016025e-06
+        },
+        "PureScript": {
+            "bytes": 995700,
+            "percentage": 0.06509907258652968
+        },
+        "Dhall": {
+            "bytes": 12785,
+            "percentage": 0.0008358859526150265
+        },
+        "Crystal": {
+            "bytes": 2235740,
+            "percentage": 0.14617314506840198
+        },
+        "FreeMarker": {
+            "bytes": 74038,
+            "percentage": 0.004840619801307105
+        },
+        "Scilab": {
+            "bytes": 436,
+            "percentage": 2.850577046070798e-05
         }
     }
 }
